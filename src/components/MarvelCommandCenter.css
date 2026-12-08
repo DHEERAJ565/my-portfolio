@@ -1,0 +1,664 @@
+.marvel-center {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 5%;
+  background: #080810;
+  color: #f8fafc;
+  isolation: isolate;
+}
+
+.marvel-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.055) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+.marvel-container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.marvel-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.marvel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 30px;
+  background: rgba(34, 197, 94, 0.07);
+  color: #86efac;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+.status-dot,
+.hero-online span,
+.modal-status span {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px #4ade80;
+}
+
+.marvel-eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.marvel-header h2 {
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.marvel-header h2 span {
+  color: #a78bfa;
+  text-shadow: 0 0 25px rgba(167, 139, 250, 0.35);
+}
+
+.marvel-subtitle {
+  max-width: 620px;
+  margin: 18px auto 0;
+  color: #9292a8;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* SYSTEM INFO */
+
+.marvel-system-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.marvel-system-info > div {
+  padding: 19px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+  border-radius: 10px;
+}
+
+.info-label {
+  display: block;
+  color: #77778f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.marvel-system-info strong {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.marvel-system-info .security-active {
+  color: #4ade80;
+}
+
+/* TABS */
+
+.marvel-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.marvel-tabs button {
+  padding: 13px 23px;
+  border-radius: 7px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+  color: #9999ae;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.marvel-tabs button span {
+  margin-right: 8px;
+}
+
+.marvel-tabs button:hover,
+.marvel-tabs button.active {
+  color: white;
+  background: rgba(139, 92, 246, 0.15);
+  border-color: #a78bfa;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.12);
+}
+
+/* HERO CARDS */
+
+.marvel-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.marvel-hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  min-height: 350px;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 13px;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      color-mix(in srgb, var(--hero-color) 13%, transparent),
+      transparent 55%
+    ),
+    rgba(17, 17, 29, 0.92);
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.marvel-hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--hero-color);
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.marvel-hero-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--hero-color);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.marvel-hero-card:hover::before {
+  transform: scaleX(1);
+}
+
+.hero-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-id {
+  color: #77778f;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.hero-online {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #86efac;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.hero-online span {
+  width: 6px;
+  height: 6px;
+}
+
+.hero-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 30px auto 22px;
+  border: 1px solid var(--hero-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hero-color) 10%, transparent);
+  font-size: 37px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--hero-color) 15%, transparent);
+  transition: transform 0.35s ease;
+}
+
+.marvel-hero-card:hover .hero-symbol {
+  transform: scale(1.08) rotate(5deg);
+}
+
+.marvel-hero-card h3 {
+  text-align: center;
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 0 0 6px;
+  color: var(--hero-color);
+}
+
+.hero-real-name {
+  text-align: center;
+  color: #85859b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.hero-divider {
+  width: 45px;
+  height: 2px;
+  margin: 20px auto;
+  background: var(--hero-color);
+}
+
+.hero-role {
+  text-align: center;
+  color: #e2e2ef;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-power {
+  text-align: center;
+  color: #85859b;
+  font-size: 11px;
+  min-height: 30px;
+}
+
+.hero-details-btn {
+  width: 100%;
+  margin-top: 13px;
+  padding: 12px;
+  background: transparent;
+  color: var(--hero-color);
+  border: 1px solid color-mix(in srgb, var(--hero-color) 45%, transparent);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-details-btn:hover {
+  background: var(--hero-color);
+  color: #080810;
+}
+
+.hero-details-btn span {
+  margin-left: 7px;
+}
+
+/* TECHNOLOGY CORE */
+
+.marvel-tech-section {
+  animation: marvelFadeIn 0.4s ease;
+}
+
+.tech-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tech-heading > span {
+  color: #a78bfa;
+  font-size: 32px;
+}
+
+.tech-heading h3 {
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin: 0 0 5px;
+}
+
+.tech-heading p {
+  color: #85859b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.marvel-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.marvel-tech-card {
+  padding: 24px;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: 0.3s ease;
+}
+
+.marvel-tech-card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+  background: rgba(139, 92, 246, 0.07);
+}
+
+.tech-icon {
+  font-size: 30px;
+}
+
+.tech-number {
+  color: #77778f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+.marvel-tech-card h4 {
+  color: #c4b5fd;
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+
+.tech-category {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 4px;
+  color: #a78bfa;
+  font-size: 9px;
+}
+
+.marvel-tech-card p {
+  min-height: 40px;
+  color: #9999ae;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.tech-progress {
+  height: 3px;
+  background: rgba(167, 139, 250, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.tech-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #a78bfa;
+}
+
+.marvel-tech-card small {
+  display: block;
+  color: #4ade80;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+
+.marvel-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(167, 139, 250, 0.15);
+  color: #696980;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* MODAL */
+
+.marvel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+  animation: marvelFadeIn 0.25s ease;
+}
+
+.marvel-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  border: 1px solid var(--hero-color);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--hero-color) 14%, transparent),
+      transparent 55%
+    ),
+    #10101d;
+  box-shadow: 0 0 55px color-mix(in srgb, var(--hero-color) 15%, transparent);
+  animation: marvelModalIn 0.3s ease;
+}
+
+.marvel-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.marvel-modal-close:hover {
+  background: var(--hero-color);
+  color: #080810;
+}
+
+.modal-status {
+  color: #86efac;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.modal-status span {
+  margin-right: 8px;
+}
+
+.modal-hero-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px;
+  height: 90px;
+  margin: 25px auto 15px;
+  border: 1px solid var(--hero-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hero-color) 10%, transparent);
+  font-size: 38px;
+}
+
+.marvel-modal h2 {
+  text-align: center;
+  color: var(--hero-color);
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.modal-real-name {
+  text-align: center;
+  color: #9292a8;
+  font-size: 12px;
+}
+
+.modal-description {
+  color: #b4b4c5;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.marvel-modal h4 {
+  color: #e5e5f0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.modal-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0 25px;
+}
+
+.modal-abilities span {
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--hero-color) 35%, transparent);
+  border-radius: 5px;
+  color: var(--hero-color);
+  font-size: 10px;
+}
+
+.modal-quote {
+  padding: 15px;
+  border-left: 2px solid var(--hero-color);
+  background: rgba(255, 255, 255, 0.035);
+  color: #c4c4d5;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.modal-close-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 13px;
+  border: 1px solid var(--hero-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hero-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--hero-color);
+  color: #080810;
+}
+
+/* ANIMATIONS */
+
+@keyframes marvelFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marvelModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .marvel-hero-grid,
+  .marvel-tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .marvel-system-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .marvel-center {
+    padding: 75px 5%;
+  }
+
+  .marvel-header h2 {
+    letter-spacing: -1px;
+  }
+
+  .marvel-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .marvel-hero-grid,
+  .marvel-tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marvel-tabs {
+    flex-direction: column;
+  }
+
+  .marvel-tabs button {
+    width: 100%;
+  }
+
+  .marvel-system-info {
+    gap: 9px;
+  }
+
+  .marvel-system-info > div {
+    padding: 13px;
+  }
+
+  .marvel-system-info strong {
+    font-size: 10px;
+  }
+
+  .marvel-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .marvel-modal {
+    padding: 25px;
+  }
+}

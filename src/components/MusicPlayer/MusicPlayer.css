@@ -1,0 +1,77 @@
+.floating-music {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 99999;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 20px;
+  border: 1px solid rgba(0, 240, 255, 0.8);
+  border-radius: 40px;
+  background: rgba(5, 10, 25, 0.95);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 0 12px rgba(0, 240, 255, 0.3),
+    inset 0 0 12px rgba(0, 240, 255, 0.08);
+  color: #00f0ff;
+  transition: all 0.3s ease;
+}
+
+.music-controls:hover {
+  box-shadow:
+    0 0 25px rgba(0, 240, 255, 0.6),
+    inset 0 0 15px rgba(0, 240, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+.music-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #00f0ff;
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.music-controls button:hover {
+  color: #ffffff;
+  transform: scale(1.2);
+  text-shadow: 0 0 12px #00f0ff;
+}
+
+.music-label {
+  padding-left: 8px;
+  border-left: 1px solid rgba(0, 240, 255, 0.4);
+  color: #00f0ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .floating-music {
+    right: 12px;
+    bottom: 15px;
+  }
+
+  .music-controls {
+    gap: 9px;
+    padding: 10px 14px;
+  }
+
+  .music-controls button {
+    font-size: 17px;
+  }
+}

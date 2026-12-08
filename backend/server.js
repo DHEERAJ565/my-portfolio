@@ -15,15 +15,57 @@ dotenv.config({
   path: path.join(__dirname, ".env"),
 });
 
-// Import project modules after loading environment variables
+// ==========================================
+// 2. EMAIL ENVIRONMENT CONFIGURATION
+// ==========================================
+
+// Support both existing EMAIL_* variables
+// and SMTP_* variables used by passwordResetRoutes.js.
+
+const smtpUser =
+  process.env.SMTP_USER ||
+  process.env.EMAIL_USER;
+
+const smtpPass =
+  process.env.SMTP_PASS ||
+  process.env.EMAIL_APP_PASSWORD;
+
+if (smtpUser) {
+  process.env.SMTP_USER = smtpUser.trim();
+}
+
+if (smtpPass) {
+  process.env.SMTP_PASS = smtpPass.replace(/\s/g, "");
+}
+
+if (!process.env.MAIL_FROM && smtpUser) {
+  process.env.MAIL_FROM = smtpUser.trim();
+}
+
+// ==========================================
+// 3. IMPORT PROJECT MODULES
+// ==========================================
+
 const connectDB = require("./config/db");
+
 const assistantRouter = require("./assistant");
+
 const authRouter = require("./routes/authRoutes");
+
+const passwordResetRouter = require(
+  "./routes/passwordResetRoutes"
+);
+
 const resumeRouter = require("./routes/resumeRoutes");
+
 const messageRouter = require("./routes/messageRoutes");
+
 const skillRouter = require("./routes/skillRoutes");
+
 const profileRouter = require("./routes/profileRoutes");
+
 const analyticsRouter = require("./routes/analyticsRoutes");
+
 const visitRouter = require("./routes/visitRoutes");
 
 console.log("Gemini configuration:", {
@@ -34,13 +76,14 @@ console.log("Gemini configuration:", {
 const app = express();
 
 // ==========================================
-// 2. BASIC CONFIGURATION
+// 4. BASIC CONFIGURATION
 // ==========================================
 
 app.use(
   cors({
     origin:
       process.env.CLIENT_ORIGIN || "http://localhost:5173",
+
     credentials: true,
   })
 );
@@ -49,43 +92,95 @@ app.use(express.json({ limit: "10kb" }));
 
 app.use(cookieParser());
 
-// Serve uploaded project images
+// ==========================================
+// 5. STATIC FILES
+// ==========================================
+
+// Serve uploaded project images.
+
 app.use(
   "/uploads",
   express.static(path.join(__dirname, "uploads"))
 );
 
+// ==========================================
+// 6. PROJECT ROUTE
+// ==========================================
 
-// Projects API
 app.use(
   "/api/projects",
   require("./routes/projectRoutes")
 );
 
 // ==========================================
-// 3. API ROUTES
+// 7. API ROUTES
 // ==========================================
 
-// Admin authentication
-app.use("/api/auth", authRouter);
+// PASSWORD RECOVERY ROUTES
 
-// Gemini AI assistant
-app.use("/api/assistant", assistantRouter);
+app.use(
+  "/api/auth/password",
+  passwordResetRouter
+);
 
-app.use("/api/resume", resumeRouter);
+// ADMIN AUTHENTICATION
 
-app.use("/api/messages", messageRouter);
+app.use(
+  "/api/auth",
+  authRouter
+);
 
-app.use("/api/skills", skillRouter);
+// GEMINI AI ASSISTANT
 
-app.use("/api/profile", profileRouter);
+app.use(
+  "/api/assistant",
+  assistantRouter
+);
 
-app.use("/api/admin/analytics", analyticsRouter);
+// RESUME MANAGEMENT
 
-app.use("/api/analytics", visitRouter);
+app.use(
+  "/api/resume",
+  resumeRouter
+);
+
+// MESSAGE MANAGEMENT
+
+app.use(
+  "/api/messages",
+  messageRouter
+);
+
+// SKILLS MANAGEMENT
+
+app.use(
+  "/api/skills",
+  skillRouter
+);
+
+// PROFILE MANAGEMENT
+
+app.use(
+  "/api/profile",
+  profileRouter
+);
+
+// ADMIN ANALYTICS
+
+app.use(
+  "/api/admin/analytics",
+  analyticsRouter
+);
+
+// VISITOR TRACKING
+
+app.use(
+  "/api/analytics",
+  visitRouter
+);
 
 // ==========================================
-// 4. CHECK EMAIL ENVIRONMENT VARIABLES
+// 8. CHECK EMAIL ENVIRONMENT VARIABLES
 // ==========================================
 
 const requiredVariables = [
@@ -108,7 +203,7 @@ if (missingVariables.length > 0) {
 }
 
 // ==========================================
-// 5. GMAIL CONFIGURATION
+// 9. GMAIL CONFIGURATION
 // ==========================================
 
 const transporter = nodemailer.createTransport({
@@ -121,7 +216,8 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// Verify Gmail connection
+// Verify Gmail connection.
+
 transporter.verify((error) => {
   if (error) {
     console.error("Gmail connection failed:");
@@ -132,7 +228,7 @@ transporter.verify((error) => {
 });
 
 // ==========================================
-// 6. CONTACT FORM RATE LIMITING
+// 10. CONTACT FORM RATE LIMITING
 // ==========================================
 
 const contactLimiter = rateLimit({
@@ -151,7 +247,7 @@ const contactLimiter = rateLimit({
 });
 
 // ==========================================
-// 7. HTML ESCAPE FUNCTION
+// 11. HTML ESCAPE FUNCTION
 // ==========================================
 
 function escapeHTML(value) {
@@ -169,7 +265,7 @@ function escapeHTML(value) {
 }
 
 // ==========================================
-// 8. HOME ROUTE
+// 12. HOME ROUTE
 // ==========================================
 
 app.get("/", (req, res) => {
@@ -179,7 +275,7 @@ app.get("/", (req, res) => {
 });
 
 // ==========================================
-// 9. CONTACT FORM API
+// 13. CONTACT FORM API
 // ==========================================
 
 app.post(
@@ -189,7 +285,8 @@ app.post(
     try {
       const { name, email, subject, message } = req.body;
 
-      // Validate input types
+      // VALIDATE INPUT TYPES
+
       if (
         typeof name !== "string" ||
         typeof email !== "string" ||
@@ -202,13 +299,15 @@ app.post(
         });
       }
 
-      // Remove unnecessary spaces
+      // REMOVE UNNECESSARY SPACES
+
       const cleanName = name.trim();
       const cleanEmail = email.trim();
       const cleanSubject = subject.trim();
       const cleanMessage = message.trim();
 
-      // Check empty fields
+      // CHECK EMPTY FIELDS
+
       if (
         !cleanName ||
         !cleanEmail ||
@@ -221,7 +320,8 @@ app.post(
         });
       }
 
-      // Validate email address
+      // VALIDATE EMAIL ADDRESS
+
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailRegex.test(cleanEmail)) {
@@ -231,7 +331,8 @@ app.post(
         });
       }
 
-      // Validate field lengths
+      // VALIDATE FIELD LENGTHS
+
       if (
         cleanName.length > 80 ||
         cleanEmail.length > 254 ||
@@ -245,31 +346,34 @@ app.post(
         });
       }
 
-      // Escape HTML content
+      // ESCAPE HTML CONTENT
+
       const safeName = escapeHTML(cleanName);
       const safeEmail = escapeHTML(cleanEmail);
       const safeSubject = escapeHTML(cleanSubject);
       const safeMessage = escapeHTML(cleanMessage);
 
       // ==========================================
+      // SAVE CONTACT MESSAGE IN MONGODB
+      // ==========================================
 
-// SAVE CONTACT MESSAGE IN MONGODB
-// ==========================================
+      const savedMessage = await Message.create({
+        name: cleanName,
 
-const savedMessage = await Message.create({
-  name: name.trim(),
-  email: email.trim().toLowerCase(),
-  subject: subject.trim(),
-  message: message.trim()
-});
+        email: cleanEmail.toLowerCase(),
 
-console.log(
-  "Contact message saved:",
-  savedMessage._id
-);
+        subject: cleanSubject,
+
+        message: cleanMessage,
+      });
+
+      console.log(
+        "Contact message saved:",
+        savedMessage._id
+      );
 
       // ==========================================
-      // 10. SEND EMAIL
+      // SEND CONTACT EMAIL
       // ==========================================
 
       const mailOptions = {
@@ -280,7 +384,6 @@ console.log(
 
         to: process.env.CONTACT_RECEIVER.trim(),
 
-        // Reply directly to the visitor
         replyTo: {
           name: cleanName,
           address: cleanEmail,
@@ -356,7 +459,8 @@ Sent through your developer portfolio.
         `,
       };
 
-      // Send email
+      // SEND EMAIL
+
       const info = await transporter.sendMail(mailOptions);
 
       console.log(
@@ -371,7 +475,7 @@ Sent through your developer portfolio.
 
     } catch (error) {
       console.error(
-        "Email sending error:",
+        "Contact form error:",
         error.message
       );
 
@@ -385,7 +489,7 @@ Sent through your developer portfolio.
 );
 
 // ==========================================
-// 11. START BACKEND WITH MONGODB
+// 14. START BACKEND WITH MONGODB
 // ==========================================
 
 const PORT = process.env.PORT || 5000;
@@ -396,19 +500,38 @@ async function startServer() {
 
     app.listen(PORT, () => {
       console.log("----------------------------------");
+
       console.log("DHEERAJ PORTFOLIO BACKEND STARTED");
+
       console.log(`Server running on port ${PORT}`);
+
       console.log("MongoDB: Connected");
+
       console.log("Gmail: Configured");
+
       console.log("Gemini AI: Configured");
+
       console.log("Admin API: /api/auth");
+
+      console.log("Password Recovery: /api/auth/password");
+
       console.log("AI Assistant API: /api/assistant");
+
       console.log("Contact API: /api/contact");
+
+      console.log("Visitor Tracking: /api/analytics");
+
+      console.log("Admin Analytics: /api/admin/analytics");
+
       console.log("----------------------------------");
     });
 
   } catch (error) {
-    console.error("Backend startup failed:", error.message);
+    console.error(
+      "Backend startup failed:",
+      error.message
+    );
+
     process.exit(1);
   }
 }
